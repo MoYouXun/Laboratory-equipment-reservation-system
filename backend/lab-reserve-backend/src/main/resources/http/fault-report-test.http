@@ -1,0 +1,32 @@
+### 1. 查询故障列表
+GET http://localhost:8080/api/fault-report/list?pageNum=1&pageSize=10
+
+### 2. 创建故障报修
+POST http://localhost:8080/api/fault-report
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "deviceId": 4,
+  "faultType": "设备故障",
+  "faultDesc": "显微镜无法正常启动",
+  "faultImages": ["image1.jpg", "image2.jpg"]
+}
+
+### 3. 查询故障详情
+GET http://localhost:8080/api/fault-report/1
+
+### 4. 接单
+PUT http://localhost:8080/api/fault-report/1/accept?handlerId=2
+
+### 5. 处理故障
+PUT http://localhost:8080/api/fault-report/1/handle?handleRemark=已更换电源，设备恢复正常
+
+### 6. 删除故障
+DELETE http://localhost:8080/api/fault-report/1
+
+### 7. 按设备查询故障
+GET http://localhost:8080/api/fault-report/list?deviceId=4&pageNum=1&pageSize=10
+
+### 8. 按状态查询故障
+GET http://localhost:8080/api/fault-report/list?status=PENDING&pageNum=1&pageSize=10

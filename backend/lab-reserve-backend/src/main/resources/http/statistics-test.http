@@ -1,0 +1,20 @@
+### 1. 设备利用率统计（指定时间范围）
+GET http://localhost:8080/api/statistics/device-usage?startDate=2026-03-01&endDate=2026-03-31
+
+### 2. 设备利用率统计（指定设备）
+GET http://localhost:8080/api/statistics/device-usage?deviceId=4&startDate=2026-03-01&endDate=2026-03-31
+
+### 3. 预约统计（按日期）
+GET http://localhost:8080/api/statistics/reservation-by-date?startDate=2026-03-01&endDate=2026-03-31
+
+### 4. 预约统计（按日期，指定设备）
+GET http://localhost:8080/api/statistics/reservation-by-date?deviceId=4&startDate=2026-03-01&endDate=2026-03-31
+
+### 5. 预约统计（按设备）
+GET http://localhost:8080/api/statistics/reservation-by-device?startDate=2026-03-01&endDate=2026-03-31
+
+### 6. 设备利用率统计（无时间范围）
+GET http://localhost:8080/api/statistics/device-usage
+
+### 7. 预约统计（按日期，无时间范围）
+GET http://localhost:8080/api/statistics/reservation-by-date

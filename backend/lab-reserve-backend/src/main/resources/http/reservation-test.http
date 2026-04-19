@@ -1,0 +1,48 @@
+### 查询设备列表
+GET http://localhost:8080/api/device/list?pageNum=1&pageSize=10
+
+### 修改设备2的状态为可用
+PUT http://localhost:8080/api/device/2/status?status=AVAILABLE
+
+### 1. 查询预约列表
+GET http://localhost:8080/api/reservation/list?pageNum=1&pageSize=10
+
+### 2. 创建预约
+POST http://localhost:8080/api/reservation
+Content-Type: application/json
+
+{
+  "deviceId": 4,
+  "startTime": "2026-03-15T09:00:00",
+  "endTime": "2026-03-15T12:00:00",
+  "purpose": "实验课使用",
+  "remark": "需要显微镜观察细胞"
+}
+
+### 3. 查询预约详情（替换为实际的预约ID）
+GET http://localhost:8080/api/reservation/4
+
+### 4. 审核预约（替换为实际的预约ID）
+PUT http://localhost:8080/api/reservation/4/approve?approved=true&remark=同意预约
+
+### 5. 取消预约（替换为实际的预约ID）
+PUT http://localhost:8080/api/reservation/2/cancel
+
+### 6. 完成预约（替换为实际的预约ID）
+PUT http://localhost:8080/api/reservation/3/complete
+
+### 7. 删除预约（替换为实际的预约ID）
+DELETE http://localhost:8080/api/reservation/2
+
+### 8. 获取预约状态列表
+GET http://localhost:8080/api/reservation/status/list
+
+### 9. 检查时间冲突
+POST http://localhost:8080/api/reservation/check-conflict
+Content-Type: application/json
+
+{
+  "deviceId": 2,
+  "startTime": "2026-03-15T09:00:00",
+  "endTime": "2026-03-15T12:00:00"
+}

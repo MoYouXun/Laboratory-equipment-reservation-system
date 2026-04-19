@@ -1,0 +1,27 @@
+### 1. 查询使用记录列表
+GET http://localhost:8080/api/usage-record/list?pageNum=1&pageSize=10
+
+### 2. 创建使用记录（使用预约ID）
+POST http://localhost:8080/api/usage-record
+Content-Type: application/json
+
+{
+  "reservationId": 4,
+  "startTime": "2026-03-15T09:00:00",
+  "remark": "开始使用设备"
+}
+
+### 3. 查询使用记录详情
+GET http://localhost:8080/api/usage-record/4
+
+### 4. 结束使用记录
+PUT http://localhost:8080/api/usage-record/4/complete
+
+### 5. 删除使用记录
+DELETE http://localhost:8080/api/usage-record/4
+
+### 6. 按设备查询使用记录
+GET http://localhost:8080/api/usage-record/list?deviceId=4&pageNum=1&pageSize=10
+
+### 7. 按状态查询使用记录
+GET http://localhost:8080/api/usage-record/list?status=COMPLETED&pageNum=1&pageSize=10
